@@ -36,3 +36,9 @@ def test_baseline_model(customers):
 
 
 # ---- my own tests below ----
+
+
+# AI-assisted (ChatGPT)
+def test_encode_labels_case_and_spaces():
+    values = ["Yes", " no ", "YES", "No"]
+    assert ml_utils.encode_labels(values) == [1, 0, 1, 0]
