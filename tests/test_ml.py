@@ -59,3 +59,14 @@ def test_split_and_scale_training_only():
     assert X_train.mean(axis=0).tolist() == pytest.approx(
         [0.0, 0.0], abs=1e-10
     )
+
+
+# AI-assisted (ChatGPT)
+def test_apply_threshold_multiple_values():
+    assert ml_utils.apply_threshold(
+        [0.2, 0.5, 0.71]
+    ) == [0, 1, 1]
+
+    assert ml_utils.apply_threshold(
+        [0.3, 0.29], threshold=0.3
+    ) == [1, 0]
