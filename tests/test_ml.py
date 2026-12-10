@@ -91,3 +91,9 @@ def test_precision_recall_zero_division():
 
     assert precision == 0.0
     assert recall == 0.0
+
+
+# AI-assisted (ChatGPT)
+def test_f1_harmonic_mean():
+    assert ml_utils.f1(0.75, 0.50) == 0.6
+    assert ml_utils.f1(0.0, 0.0) == 0.0
