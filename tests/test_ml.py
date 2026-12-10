@@ -42,3 +42,20 @@ def test_baseline_model(customers):
 def test_encode_labels_case_and_spaces():
     values = ["Yes", " no ", "YES", "No"]
     assert ml_utils.encode_labels(values) == [1, 0, 1, 0]
+
+
+# AI-assisted (ChatGPT)
+def test_split_and_scale_training_only():
+    X = [[float(i), float(i*i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    X_train, X_test, y_train, y_test, scaler = (
+        ml_utils.split_and_scale(X, y)
+    )
+
+    assert len(X_train) == 30
+    assert len(X_test) == 10
+    assert sum(y_test) == 3
+    assert X_train.mean(axis=0).tolist() == pytest.approx(
+        [0.0, 0.0], abs=1e-10
+    )
