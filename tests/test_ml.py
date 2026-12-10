@@ -97,3 +97,51 @@ def test_precision_recall_zero_division():
 def test_f1_harmonic_mean():
     assert ml_utils.f1(0.75, 0.50) == 0.6
     assert ml_utils.f1(0.0, 0.0) == 0.0
+
+
+# AI-assisted (ChatGPT)
+def test_encode_labels_invalid():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
+
+
+# AI-assisted (ChatGPT)
+def test_load_raw_preserves_strings(tmp_path):
+    path = tmp_path / "sample.csv"
+    path.write_text("customer_id,plan\n001,Basic\n002,\n")
+
+    df = prep.load_raw(path)
+
+    assert df["customer_id"].tolist() == ["001", "002"]
+    assert df["plan"].tolist() == ["Basic", ""]
+
+
+# AI-assisted (ChatGPT)
+def test_churn_rate_by_payment_mode(customers):
+    rates = prep.churn_rate_by(customers, "payment_mode")
+
+    assert rates["AutoPay"] == 15.9
+    assert rates["Cash"] == 37.9
+    assert rates["UPI"] == 23.8
+
+
+# AI-assisted (ChatGPT)
+def test_precision_recall_normal_values():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+
+    assert ml_utils.precision_recall(
+        y_true, y_pred
+    ) == (0.667, 0.5)
+
+
+# AI-assisted (ChatGPT)
+def test_ticket_model_performance():
+    df = pd.read_csv("data/tickets.csv")
+    model, metrics, X_test, y_test = (
+        tickets.train_and_evaluate(df)
+    )
+
+    assert len(X_test) == 60
+    assert metrics["accuracy"] >= 0.95
+    assert metrics["macro_f1"] >= 0.95
