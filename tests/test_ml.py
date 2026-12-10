@@ -80,3 +80,14 @@ def test_confusion_counts():
     assert ml_utils.confusion_counts(
         y_true, y_pred
     ) == (3, 1, 2, 2)
+
+
+# AI-assisted (ChatGPT)
+def test_precision_recall_zero_division():
+    precision, recall = ml_utils.precision_recall(
+        [0, 0, 0],
+        [0, 0, 0]
+    )
+
+    assert precision == 0.0
+    assert recall == 0.0
